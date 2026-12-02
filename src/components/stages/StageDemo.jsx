@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useTransform } from 'framer-motion';
 import { ArrowUp, Clapperboard, ExternalLink, Github, Play, Sparkles } from 'lucide-react';
-import AvatarVideo from '../illustrations/AvatarVideo';
+import TeamPhoto from '../illustrations/TeamPhoto';
 import { PROJECT_LINKS, REPOS, TECH_STACK } from '../../data/content';
 
 function ActionButton({ href, children, variant = 'solid', icon: Icon, onClick }) {
@@ -123,7 +123,7 @@ export default function StageDemo({ progress, active }) {
                         ))}
                       </div>
                       <div className="mt-2 flex items-center gap-2 border-t border-white/10 pt-2">
-                        <AvatarVideo person="pablito" className="h-7 w-7" />
+                        <TeamPhoto person="pablito" showLabel={false} initialClassName="text-[9px]" className="h-7 w-7" />
                         <p className="text-[7.5px] leading-tight text-cream/45">CI/CD listo para cada push.</p>
                       </div>
                     </div>

@@ -3,7 +3,7 @@ import { Database, Monitor, Server, Workflow, ArrowRight, Quote } from 'lucide-r
 import ScrollStage from '../ui/ScrollStage';
 import StageHeading from '../ui/StageHeading';
 import Mannequin from '../illustrations/Mannequin';
-import AvatarVideo from '../illustrations/AvatarVideo';
+import TeamPhoto from '../illustrations/TeamPhoto';
 import { ARCHITECTURE, S3_FOLDERS } from '../../data/content';
 
 const ICONS = {
@@ -94,7 +94,12 @@ export default function StageArchitecture({ progress }) {
             subtitle="Cada prenda colocada activa un nodo real del despliegue en AWS."
           />
           <div className="hidden w-[220px] shrink-0 items-start gap-2.5 xl:flex">
-            <AvatarVideo person="mau" className="mt-1 h-14 w-14 shrink-0 border border-plum/15" />
+            <TeamPhoto
+              person="mau"
+              showLabel={false}
+              initialClassName="text-lg"
+              className="mt-1 h-14 w-14 shrink-0 border border-plum/15"
+            />
             <div className="rounded-2xl rounded-tl-sm border border-plum/15 bg-cream px-3 py-2 shadow-card">
               <div className="flex items-center gap-1 text-plum/35">
                 <Quote className="h-2.5 w-2.5" />
@@ -112,7 +117,7 @@ export default function StageArchitecture({ progress }) {
             </div>
 
             <div className="absolute -bottom-1 left-0 hidden items-center gap-2 rounded-xl border border-plum/15 bg-cream p-1.5 pr-3 shadow-card sm:flex">
-              <AvatarVideo person="mau" className="h-8 w-8" />
+              <TeamPhoto person="mau" showLabel={false} initialClassName="text-[10px]" className="h-8 w-8" />
               <div>
                 <p className="font-display text-[11px] font-semibold leading-none text-plum">Mau</p>
                 <p className="mt-0.5 text-[6.5px] font-bold uppercase tracking-[0.16em] text-plum/40">AWS Infrastructure</p>
