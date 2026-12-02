@@ -11,7 +11,7 @@ export default function ProgressChrome({ progress, percent, activeSection }) {
       </div>
       <div className="flex items-center justify-between px-4 pt-4 sm:px-7 lg:px-10">
         <div className="flex items-center gap-3">
-          <div className="relative flex h-7 w-7 items-center justify-center rounded-full border border-plum/25 bg-cream/55 backdrop-blur-md">
+          <div className="relative flex h-7 w-7 items-center justify-center rounded-full border border-plum/25 bg-cream">
             <span className="h-2 w-2 rounded-full bg-plum" />
             <span className="absolute inset-0 animate-ping rounded-full border border-plum/20" />
           </div>
@@ -24,7 +24,7 @@ export default function ProgressChrome({ progress, percent, activeSection }) {
           <span className="hidden text-[8px] font-semibold uppercase tracking-[0.24em] text-plum/45 md:block">
             {String(activeSection + 1).padStart(2, '0')} / 06
           </span>
-          <div className="rounded-full border border-plum/15 bg-cream/55 px-3 py-1 font-mono text-[10px] font-semibold tracking-wider text-plum/70 backdrop-blur-md">
+          <div className="rounded-full border border-plum/15 bg-cream px-3 py-1 font-mono text-[10px] font-semibold tracking-wider text-plum/70">
             {String(percent).padStart(2, '0')}%
           </div>
         </div>

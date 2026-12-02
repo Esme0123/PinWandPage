@@ -3,7 +3,7 @@ import { Database, Monitor, Server, Workflow, ArrowRight, Quote } from 'lucide-r
 import ScrollStage from '../ui/ScrollStage';
 import StageHeading from '../ui/StageHeading';
 import Mannequin from '../illustrations/Mannequin';
-import TeamAvatar from '../illustrations/TeamAvatar';
+import AvatarVideo from '../illustrations/AvatarVideo';
 import { ARCHITECTURE, S3_FOLDERS } from '../../data/content';
 
 const ICONS = {
@@ -13,12 +13,14 @@ const ICONS = {
   workflow: Workflow,
 };
 
-const RANGES = [
-  [0.575, 0.605],
-  [0.615, 0.645],
-  [0.655, 0.685],
-  [0.695, 0.722],
+export const DRESS_RANGES = [
+  [0.565, 0.6],
+  [0.625, 0.66],
+  [0.685, 0.72],
+  [0.745, 0.78],
 ];
+
+const RANGES = DRESS_RANGES;
 
 function DressStep({ progress, range }) {
   const scaleX = useTransform(progress, range, [0, 1]);
@@ -34,6 +36,8 @@ function ArchitectureNode({ node, progress, range, index }) {
   const reveal = useTransform(progress, [range[0], range[1]], [0.28, 1]);
   const x = useTransform(progress, [range[0], range[1]], [16, 0]);
   const glow = useTransform(progress, [range[0], range[1]], [0, 1]);
+  const cardBg = useTransform(glow, [0, 1], ['#43274a', '#774d78']);
+  const cardShadow = useTransform(glow, [0, 1], ['none', '0 0 0 1px rgba(183,208,204,0.45)']);
   const Icon = ICONS[node.icon];
 
   return (
@@ -42,11 +46,10 @@ function ArchitectureNode({ node, progress, range, index }) {
         <motion.span className="absolute inset-[1px] rounded-full bg-mint shadow-[0_0_12px_rgba(183,208,204,0.8)]" style={{ opacity: glow }} />
       </div>
 
-      <div className="relative flex h-full w-full items-center gap-2.5 overflow-hidden rounded-xl border border-white/10 bg-white/[0.055] px-2.5 py-1.5 backdrop-blur-md sm:gap-3 sm:rounded-2xl sm:px-3 sm:py-2">
-        <motion.div
-          className="pointer-events-none absolute inset-0 bg-[linear-gradient(110deg,rgba(183,208,204,0.18),rgba(183,208,204,0.02))]"
-          style={{ opacity: glow }}
-        />
+      <motion.div
+        className="relative flex h-full w-full items-center gap-2.5 overflow-hidden rounded-xl border border-white/15 px-2.5 py-1.5 sm:gap-3 sm:rounded-2xl sm:px-3 sm:py-2"
+        style={{ backgroundColor: cardBg, boxShadow: cardShadow }}
+      >
         <div className="relative flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-mint/20 bg-mint/10 text-mint sm:h-9 sm:w-9 sm:rounded-xl">
           <Icon className="h-3.5 w-3.5 sm:h-4 sm:w-4" strokeWidth={1.6} />
         </div>
@@ -63,24 +66,24 @@ function ArchitectureNode({ node, progress, range, index }) {
           {index === 2 && (
             <div className="mt-1 hidden flex-wrap gap-1 lg:flex">
               {S3_FOLDERS.map((folder) => (
-                <span key={folder} className="rounded bg-white/5 px-1.5 py-0.5 font-mono text-[7px] text-cream/40">
+                <span key={folder} className="rounded bg-plum-deep px-1.5 py-0.5 font-mono text-[7px] text-cream/40">
                   {folder}
                 </span>
               ))}
             </div>
           )}
         </div>
-      </div>
+      </motion.div>
     </motion.div>
   );
 }
 
 export default function StageArchitecture({ progress }) {
-  const lineScale = useTransform(progress, [0.575, 0.722], [0, 1]);
-  const connectorPulse = useTransform(progress, [0.575, 0.722], [0.15, 1]);
+  const lineScale = useTransform(progress, [0.565, 0.78], [0, 1]);
+  const connectorPulse = useTransform(progress, [0.565, 0.78], [0.15, 1]);
 
   return (
-    <ScrollStage progress={progress} enter={[0.555, 0.577]} exit={[0.731, 0.758]}>
+    <ScrollStage progress={progress} enter={[0.555, 0.577]} exit={[0.786, 0.812]}>
       <div className="mx-auto flex h-full max-w-7xl flex-col justify-center px-5 pb-14 pt-20 sm:px-8 sm:pt-24 lg:pr-24">
         <div className="flex items-start justify-between gap-6">
           <StageHeading
@@ -91,10 +94,8 @@ export default function StageArchitecture({ progress }) {
             subtitle="Cada prenda colocada activa un nodo real del despliegue en AWS."
           />
           <div className="hidden w-[220px] shrink-0 items-start gap-2.5 xl:flex">
-            <div className="mt-1 h-14 w-14 shrink-0 overflow-hidden rounded-full border border-white/70 bg-mauve/25">
-              <TeamAvatar person="mau" className="h-full w-full translate-y-1" />
-            </div>
-            <div className="rounded-2xl rounded-tl-sm border border-white/70 bg-cream/60 px-3 py-2 shadow-card backdrop-blur-lg">
+            <AvatarVideo person="mau" className="mt-1 h-14 w-14 shrink-0 border border-plum/15" />
+            <div className="rounded-2xl rounded-tl-sm border border-plum/15 bg-cream px-3 py-2 shadow-card">
               <div className="flex items-center gap-1 text-plum/35">
                 <Quote className="h-2.5 w-2.5" />
                 <p className="text-[7px] font-bold uppercase tracking-[0.18em]">Mau · Infra</p>
@@ -106,15 +107,12 @@ export default function StageArchitecture({ progress }) {
 
         <div className="mt-3 grid min-h-0 flex-1 grid-rows-[0.7fr_1.3fr] gap-2 sm:mt-4 lg:grid-cols-[0.72fr_1.28fr] lg:grid-rows-1 lg:gap-8">
           <div className="relative flex min-h-0 items-center justify-center">
-            <div className="absolute h-[78%] w-[78%] rounded-full bg-[radial-gradient(circle,rgba(183,208,204,0.34),rgba(241,227,196,0.1)_58%,transparent_74%)] blur-2xl" />
             <div className="relative h-full max-h-[52vh] w-full max-w-[310px]">
               <Mannequin progress={progress} />
             </div>
 
-            <div className="absolute -bottom-1 left-0 hidden items-center gap-2 rounded-xl border border-white/60 bg-cream/60 p-1.5 pr-3 shadow-card backdrop-blur-lg sm:flex">
-              <div className="h-8 w-8 overflow-hidden rounded-full bg-mauve/25">
-                <TeamAvatar person="mau" className="h-full w-full translate-y-0.5" />
-              </div>
+            <div className="absolute -bottom-1 left-0 hidden items-center gap-2 rounded-xl border border-plum/15 bg-cream p-1.5 pr-3 shadow-card sm:flex">
+              <AvatarVideo person="mau" className="h-8 w-8" />
               <div>
                 <p className="font-display text-[11px] font-semibold leading-none text-plum">Mau</p>
                 <p className="mt-0.5 text-[6.5px] font-bold uppercase tracking-[0.16em] text-plum/40">AWS Infrastructure</p>
@@ -131,8 +129,8 @@ export default function StageArchitecture({ progress }) {
             </div>
           </div>
 
-          <div className="relative flex min-h-0 overflow-hidden rounded-[20px] border border-white/15 bg-plum-deep/85 p-2 shadow-atelier sm:rounded-[26px] sm:p-3">
-            <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-[size:26px_26px]" />
+          <div className="relative flex min-h-0 overflow-hidden rounded-[20px] border border-white/15 bg-plum-deep p-2 shadow-atelier sm:rounded-[26px] sm:p-3">
+            <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(183,208,204,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(183,208,204,0.06)_1px,transparent_1px)] bg-[size:26px_26px]" />
             <div className="relative flex min-h-0 w-full flex-col">
               <div className="flex items-center justify-between px-2 pb-1.5 sm:pb-2">
                 <div className="flex items-center gap-2">

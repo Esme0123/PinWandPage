@@ -5,7 +5,7 @@ export default function SectionNav({ activeSection, onNavigate }) {
     <>
       <nav
         aria-label="Secciones de la presentación"
-        className="pointer-events-auto absolute right-4 top-1/2 z-50 hidden -translate-y-1/2 flex-col gap-1 rounded-2xl border border-white/60 bg-cream/35 p-2 shadow-[0_16px_40px_-26px_rgba(81,48,82,0.6)] backdrop-blur-xl lg:flex"
+        className="pointer-events-auto absolute right-4 top-1/2 z-50 hidden -translate-y-1/2 flex-col gap-1 rounded-2xl border border-plum/15 bg-cream p-2 shadow-[0_16px_40px_-26px_rgba(81,48,82,0.6)] lg:flex"
       >
         <p className="px-2 pb-1 pt-0.5 text-[8px] font-bold uppercase tracking-[0.24em] text-plum/35">Índice</p>
         {SECTIONS.map((section, index) => {
@@ -17,7 +17,7 @@ export default function SectionNav({ activeSection, onNavigate }) {
               onClick={() => onNavigate(index)}
               aria-current={active ? 'step' : undefined}
               className={`group flex items-center justify-end gap-2 rounded-full py-1 pl-2 pr-1 transition-colors ${
-                active ? 'bg-mint/60' : 'hover:bg-white/40'
+                active ? 'bg-mint' : 'hover:bg-cream-soft'
               }`}
             >
               <span
@@ -31,7 +31,7 @@ export default function SectionNav({ activeSection, onNavigate }) {
                 className={`flex h-6 w-6 items-center justify-center rounded-full border text-[9px] font-bold tabular-nums transition-all ${
                   active
                     ? 'border-plum bg-plum text-cream shadow-[0_0_18px_rgba(119,77,120,0.35)]'
-                    : 'border-plum/15 bg-cream/30 text-plum/45 group-hover:border-plum/35'
+                    : 'border-plum/15 bg-cream-soft text-plum/45 group-hover:border-plum/35'
                 }`}
               >
                 {index + 1}
@@ -43,7 +43,7 @@ export default function SectionNav({ activeSection, onNavigate }) {
 
       <nav
         aria-label="Secciones de la presentación"
-        className="pointer-events-auto absolute bottom-3 left-1/2 z-50 flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-white/60 bg-cream/60 px-2.5 py-2 shadow-card backdrop-blur-xl lg:hidden"
+        className="pointer-events-auto absolute bottom-3 left-1/2 z-50 flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-plum/15 bg-cream px-2.5 py-2 shadow-card lg:hidden"
       >
         {SECTIONS.map((section, index) => {
           const active = activeSection === index;

@@ -3,7 +3,7 @@ import { Clock3, CloudSun, Layers3 } from 'lucide-react';
 import ScrollStage from '../ui/ScrollStage';
 import StageHeading from '../ui/StageHeading';
 import DrawerChest from '../illustrations/DrawerChest';
-import TeamAvatar from '../illustrations/TeamAvatar';
+import AvatarVideo from '../illustrations/AvatarVideo';
 import { PROBLEMS } from '../../data/content';
 
 const ICONS = {
@@ -18,14 +18,14 @@ function ProblemCard({ item, progress, range }) {
   const y = useTransform(progress, [range[0], range[1]], [18, 0]);
   const scale = useTransform(progress, [range[0], range[1]], [0.965, 1]);
   const glow = useTransform(progress, [range[0], range[1]], [0, 1]);
+  const borderColor = useTransform(glow, [0, 1], ['rgba(119,77,120,0.15)', 'rgba(119,77,120,0.55)']);
   const Icon = ICONS[item.icon];
 
   return (
     <motion.article
-      className="relative overflow-hidden rounded-2xl border border-white/60 bg-white/45 p-3 shadow-[0_18px_42px_-28px_rgba(81,48,82,0.5)] backdrop-blur-xl sm:p-4"
-      style={{ opacity, x, y, scale }}
+      className="relative overflow-hidden rounded-2xl border bg-cream p-3 shadow-[0_18px_42px_-28px_rgba(81,48,82,0.5)] sm:p-4"
+      style={{ opacity, x, y, scale, borderColor }}
     >
-      <motion.div className="pointer-events-none absolute inset-0 bg-[linear-gradient(110deg,rgba(183,208,204,0.28),transparent_58%)]" style={{ opacity: glow }} />
       <div className="relative flex items-start gap-3">
         <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-plum text-cream shadow-[0_7px_16px_-6px_rgba(81,48,82,0.5)] sm:h-10 sm:w-10">
           <Icon className="h-4 w-4 sm:h-[18px] sm:w-[18px]" strokeWidth={1.6} />
@@ -70,11 +70,9 @@ export default function StageProblem({ progress }) {
               </div>
             </div>
 
-            <div className="absolute -right-1 -top-3 z-10 hidden w-[168px] rounded-2xl border border-white/70 bg-cream/70 p-2 shadow-card backdrop-blur-xl sm:block lg:-right-5 lg:-top-5">
+            <div className="absolute -right-1 -top-3 z-10 hidden w-[168px] rounded-2xl border border-plum/15 bg-cream p-2 shadow-card sm:block lg:-right-5 lg:-top-5">
               <div className="flex items-center gap-2">
-                <div className="h-12 w-12 shrink-0 overflow-hidden rounded-full bg-mint/45">
-                  <TeamAvatar person="esmeralda" className="h-full w-full translate-y-1" />
-                </div>
+                <AvatarVideo person="esmeralda" className="h-12 w-12 shrink-0 border border-plum/15" />
                 <div>
                   <p className="font-display text-sm font-semibold leading-none text-plum">Esmeralda</p>
                   <p className="mt-1 text-[7px] font-bold uppercase tracking-[0.14em] text-plum/45">Clima & S3</p>

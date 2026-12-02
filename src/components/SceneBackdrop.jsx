@@ -16,12 +16,11 @@ const PARTICLES = [
 export default function SceneBackdrop({ progress }) {
   const drift = useTransform(progress, [0, 1], [0, -42]);
   const scale = useTransform(progress, [0, 1], [1.02, 1.08]);
-  const glow = useTransform(progress, [0, 0.2, 0.5, 1], [0.35, 0.55, 0.42, 0.5]);
 
   return (
     <div className="absolute inset-0 overflow-hidden bg-cream">
       <motion.div className="absolute inset-[-4%]" style={{ y: drift, scale }}>
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_24%,#fff8e8_0%,#f6eacd_36%,#eddbb8_68%,#e3cba4_100%)]" />
+        <div className="absolute inset-0 bg-cream" />
         <div className="absolute inset-x-0 top-0 h-[18%] bg-gradient-to-b from-[#694269]/20 via-[#f1e3c4]/0 to-transparent" />
 
         <div className="absolute left-[7%] right-[7%] top-[4%] h-[88%] rounded-t-[48%] border border-plum/10 bg-cream-soft/25" />
@@ -43,8 +42,6 @@ export default function SceneBackdrop({ progress }) {
           <div className="h-16 w-16 rounded-full bg-[radial-gradient(circle,rgba(255,248,232,0.85),transparent_68%)] blur-sm" />
           <div className="h-16 w-16 rounded-full bg-[radial-gradient(circle,rgba(255,248,232,0.85),transparent_68%)] blur-sm" />
         </div>
-        <div className="absolute left-1/2 top-[20%] h-24 w-24 -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(183,208,204,0.3),transparent_68%)] blur-xl" />
-
         <div className="absolute left-[17%] right-[17%] top-[43%] h-px bg-gradient-to-r from-transparent via-plum/20 to-transparent">
           <div className="absolute left-[8%] top-0 h-5 w-5 -translate-y-1/2 rounded-full border border-plum/25 bg-cream/40" />
           <div className="absolute left-[28%] top-0 h-5 w-5 -translate-y-1/2 rounded-full border border-plum/25 bg-cream/40" />
@@ -62,15 +59,6 @@ export default function SceneBackdrop({ progress }) {
         <div className="absolute left-[5%] top-[32%] h-36 w-24 rounded-t-full border border-plum/10 bg-gradient-to-b from-cream-soft/30 to-transparent" />
         <div className="absolute right-[5%] top-[32%] h-36 w-24 rounded-t-full border border-plum/10 bg-gradient-to-b from-cream-soft/30 to-transparent" />
       </motion.div>
-
-      <motion.div
-        className="absolute left-[18%] top-[14%] h-72 w-72 rounded-full bg-mint/20 blur-3xl"
-        style={{ opacity: glow }}
-      />
-      <motion.div
-        className="absolute right-[12%] top-[26%] h-80 w-80 rounded-full bg-mauve/20 blur-3xl"
-        style={{ opacity: glow }}
-      />
 
       <div className="absolute inset-0">
         {PARTICLES.map((p, index) => (
@@ -91,7 +79,6 @@ export default function SceneBackdrop({ progress }) {
       </div>
 
       <div className="noise-overlay pointer-events-none absolute inset-0 opacity-[0.035] mix-blend-multiply" />
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_42%,rgba(81,48,82,0.16)_100%)]" />
     </div>
   );
 }

@@ -40,11 +40,11 @@ a {
 
 @layer components {
   .glass-card {
-    @apply border border-white/60 bg-white/45 shadow-card backdrop-blur-xl;
+    @apply border border-plum/15 bg-cream shadow-card;
   }
 
   .glass-card-dark {
-    @apply border border-white/15 bg-plum-deep/55 shadow-card backdrop-blur-xl;
+    @apply border border-white/15 bg-plum-deep shadow-card;
   }
 
   .eyebrow {

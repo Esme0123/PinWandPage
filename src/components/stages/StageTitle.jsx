@@ -1,7 +1,7 @@
 import { motion, useTransform } from 'framer-motion';
 import { ArrowDown, Sparkles } from 'lucide-react';
 import WardrobeDoors from '../illustrations/WardrobeDoors';
-import TeamAvatar from '../illustrations/TeamAvatar';
+import AvatarVideo from '../illustrations/AvatarVideo';
 import { TEAM } from '../../data/content';
 
 export default function StageTitle({ progress }) {
@@ -12,15 +12,9 @@ export default function StageTitle({ progress }) {
   const teamOpacity = useTransform(progress, [0.092, 0.125, 0.16, 0.185], [0, 1, 1, 0]);
   const teamY = useTransform(progress, [0.092, 0.185], [30, -26]);
   const teamScale = useTransform(progress, [0.092, 0.15], [0.96, 1]);
-  const glowOpacity = useTransform(progress, [0.02, 0.12], [0, 0.8]);
 
   return (
     <div className="pointer-events-none absolute inset-0 z-30">
-      <motion.div
-        className="absolute left-1/2 top-1/2 h-[70vh] w-[70vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,248,232,0.95),rgba(183,208,204,0.22)_42%,transparent_70%)] blur-2xl"
-        style={{ opacity: glowOpacity }}
-      />
-
       <WardrobeDoors progress={progress} />
 
       <motion.div
@@ -59,7 +53,7 @@ export default function StageTitle({ progress }) {
 
         <div className="mt-8 flex flex-wrap items-center justify-center gap-2">
           {['AWS', 'Docker', 'PostgreSQL', 'Kubernetes'].map((tech) => (
-            <span key={tech} className="rounded-full border border-plum/15 bg-cream/50 px-3 py-1 text-[8px] font-bold uppercase tracking-[0.2em] text-plum/55 backdrop-blur-sm">
+            <span key={tech} className="rounded-full border border-plum/15 bg-cream px-3 py-1 text-[8px] font-bold uppercase tracking-[0.2em] text-plum/55">
               {tech}
             </span>
           ))}
@@ -91,21 +85,15 @@ export default function StageTitle({ progress }) {
           {TEAM.map((person, index) => (
             <div
               key={person.id}
-              className="glass-card relative overflow-hidden rounded-2xl px-2 py-3 text-center sm:rounded-[24px] sm:px-4 sm:py-4"
-              style={{
-                background: `linear-gradient(160deg, rgba(255,255,255,0.62), ${person.accent}40)`,
-              }}
+              className="relative overflow-hidden rounded-2xl border border-plum/15 bg-cream px-2 py-3 text-center shadow-card sm:rounded-[24px] sm:px-4 sm:py-4"
             >
-              <div
-                className="absolute left-1/2 top-7 h-20 w-20 -translate-x-1/2 rounded-full blur-2xl sm:h-28 sm:w-28"
-                style={{ background: person.accent }}
+              <AvatarVideo
+                person={person.id}
+                className="relative mx-auto h-24 w-24 border border-plum/15 shadow-[0_12px_28px_-16px_rgba(81,48,82,0.5)] sm:h-36 sm:w-36"
               />
-              <div className="relative mx-auto h-24 w-full max-w-[130px] sm:h-36 sm:max-w-[180px]">
-                <TeamAvatar person={person.id} className="h-full w-full drop-shadow-[0_16px_16px_rgba(81,48,82,0.18)]" />
-              </div>
               <div className="relative">
-                <p className="font-display text-base font-semibold leading-none text-plum sm:text-xl">{person.name}</p>
-                <span className="mt-2 inline-flex rounded-full bg-cream/70 px-2 py-0.5 text-[7px] font-bold uppercase tracking-[0.16em] text-plum/60 sm:px-2.5 sm:text-[8px]">
+                <p className="mt-2 font-display text-base font-semibold leading-none text-plum sm:text-xl">{person.name}</p>
+                <span className="mt-2 inline-flex rounded-full bg-cream-soft px-2 py-0.5 text-[7px] font-bold uppercase tracking-[0.16em] text-plum/60 sm:px-2.5 sm:text-[8px]">
                   {person.tag}
                 </span>
                 <p className="mt-2 hidden text-[10px] leading-snug text-plum/60 sm:block">{person.role}</p>

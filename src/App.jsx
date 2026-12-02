@@ -1,5 +1,5 @@
 ﻿import { useEffect, useRef, useState } from 'react';
-import { useMotionValueEvent, useScroll } from 'framer-motion';
+import { useMotionValueEvent, useScroll, useSpring } from 'framer-motion';
 import SceneBackdrop from './components/SceneBackdrop';
 import StageTitle from './components/stages/StageTitle';
 import StageProblem from './components/stages/StageProblem';
@@ -10,8 +10,8 @@ import StageDemo from './components/stages/StageDemo';
 import ProgressChrome from './components/ui/ProgressChrome';
 import SectionNav from './components/ui/SectionNav';
 
-const SECTION_STARTS = [0, 0.15, 0.35, 0.55, 0.75, 0.9];
-const SECTION_TARGETS = [0, 0.18, 0.39, 0.59, 0.79, 0.955];
+const SECTION_STARTS = [0, 0.15, 0.35, 0.55, 0.81, 0.91];
+const SECTION_TARGETS = [0, 0.18, 0.39, 0.6, 0.84, 0.965];
 
 function getActiveSection(progress) {
   let active = 0;
@@ -26,8 +26,9 @@ export default function App() {
   const [percent, setPercent] = useState(0);
   const [activeSection, setActiveSection] = useState(0);
   const { scrollYProgress } = useScroll({ target: scrollRef, offset: ['start start', 'end end'] });
+  const progress = useSpring(scrollYProgress, { stiffness: 60, damping: 20 });
 
-  useMotionValueEvent(scrollYProgress, 'change', (latest) => {
+  useMotionValueEvent(progress, 'change', (latest) => {
     setPercent(Math.round(latest * 100));
     const nextActive = getActiveSection(latest);
     setActiveSection((current) => (current === nextActive ? current : nextActive));
@@ -51,19 +52,19 @@ export default function App() {
   };
 
   return (
-    <div ref={scrollRef} className="relative h-[600vh] w-full bg-cream">
+    <div ref={scrollRef} className="relative h-[1400vh] w-full bg-cream">
       <section className="sticky top-0 h-[100svh] min-h-[560px] w-full overflow-hidden" aria-label="PinWand — Outfit Planner">
-        <SceneBackdrop progress={scrollYProgress} />
+        <SceneBackdrop progress={progress} />
 
-        <StageProblem progress={scrollYProgress} />
-        <StageSolution progress={scrollYProgress} />
-        <StageArchitecture progress={scrollYProgress} />
-        <StageCosts progress={scrollYProgress} />
-        <StageDemo progress={scrollYProgress} active={activeSection === 5} />
+        <StageProblem progress={progress} />
+        <StageSolution progress={progress} />
+        <StageArchitecture progress={progress} />
+        <StageCosts progress={progress} />
+        <StageDemo progress={progress} active={activeSection === 5} />
 
-        <StageTitle progress={scrollYProgress} />
+        <StageTitle progress={progress} />
 
-        <ProgressChrome progress={scrollYProgress} percent={percent} activeSection={activeSection} />
+        <ProgressChrome progress={progress} percent={percent} activeSection={activeSection} />
         <SectionNav activeSection={activeSection} onNavigate={handleNavigate} />
 
         <div className="pointer-events-none absolute bottom-4 left-5 z-40 hidden items-center gap-2 text-plum/30 sm:flex lg:left-10">
