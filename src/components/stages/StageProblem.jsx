@@ -3,7 +3,7 @@ import { Clock3, CloudSun, Layers3 } from 'lucide-react';
 import ScrollStage from '../ui/ScrollStage';
 import StageHeading from '../ui/StageHeading';
 import DrawerChest from '../illustrations/DrawerChest';
-import TeamPhoto from '../illustrations/TeamPhoto';
+import AvatarVideo from '../ui/AvatarVideo';
 import { PROBLEMS } from '../../data/content';
 
 const ICONS = {
@@ -72,11 +72,10 @@ export default function StageProblem({ progress }) {
 
             <div className="absolute -right-1 -top-3 z-10 hidden w-[168px] rounded-2xl border border-plum/15 bg-cream p-2 shadow-card sm:block lg:-right-5 lg:-top-5">
               <div className="flex items-center gap-2">
-                <TeamPhoto
+                <AvatarVideo
                   person="esmeralda"
-                  showLabel={false}
-                  initialClassName="text-base"
-                  className="h-12 w-12 shrink-0 border border-plum/15"
+                  initialClassName="text-lg"
+                  className="h-14 w-14 shrink-0 border-2 border-[#774D78]"
                 />
                 <div>
                   <p className="font-display text-sm font-semibold leading-none text-plum">Esmeralda</p>

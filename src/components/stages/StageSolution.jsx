@@ -3,7 +3,7 @@ import { Quote } from 'lucide-react';
 import ScrollStage from '../ui/ScrollStage';
 import StageHeading from '../ui/StageHeading';
 import Garment from '../illustrations/Garment';
-import TeamPhoto from '../illustrations/TeamPhoto';
+import AvatarVideo from '../ui/AvatarVideo';
 import { SOLUTIONS } from '../../data/content';
 
 function SolutionCard({ item, progress, range, index }) {
@@ -61,11 +61,10 @@ export default function StageSolution({ progress }) {
           />
 
           <div className="hidden w-[210px] shrink-0 items-start gap-3 xl:flex">
-            <TeamPhoto
+            <AvatarVideo
               person="pablito"
-              showLabel={false}
               initialClassName="text-lg"
-              className="mt-1 h-14 w-14 shrink-0 border border-plum/15"
+              className="mt-1 h-14 w-14 shrink-0 border-2 border-[#774D78]"
             />
             <div className="rounded-2xl rounded-tl-sm border border-plum/15 bg-cream px-3 py-2 shadow-card">
               <div className="flex items-center gap-1 text-plum/35">

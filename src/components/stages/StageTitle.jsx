@@ -1,7 +1,7 @@
 import { motion, useTransform } from 'framer-motion';
 import { ArrowDown, Sparkles } from 'lucide-react';
 import WardrobeDoors from '../illustrations/WardrobeDoors';
-import TeamPhoto from '../illustrations/TeamPhoto';
+import AvatarVideo from '../ui/AvatarVideo';
 import { TEAM } from '../../data/content';
 
 export default function StageTitle({ progress }) {
@@ -87,9 +87,10 @@ export default function StageTitle({ progress }) {
               key={person.id}
               className="relative overflow-hidden rounded-2xl border border-plum/15 bg-cream px-2 py-3 text-center shadow-card sm:rounded-[24px] sm:px-4 sm:py-4"
             >
-              <TeamPhoto
+              <AvatarVideo
                 person={person.id}
-                className="relative mx-auto h-24 w-24 border-2 border-[#774D78]/30 shadow-[0_12px_28px_-16px_rgba(81,48,82,0.5)] sm:h-36 sm:w-36"
+                initialClassName="text-4xl sm:text-5xl"
+                className="relative mx-auto h-24 w-24 border-[3px] border-[#774D78] shadow-[0_12px_28px_-16px_rgba(81,48,82,0.5)] min-[420px]:h-32 min-[420px]:w-32 sm:h-40 sm:w-40"
               />
               <div className="relative">
                 <p className="mt-2 font-display text-base font-semibold leading-none text-plum sm:text-xl">{person.name}</p>
