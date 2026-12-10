@@ -97,10 +97,10 @@ export default function JewelryBox({ progress }) {
       </g>
 
       <g>
-        <JewelSlot progress={progress} range={[0.775, 0.8]} x={154} y={249} type="necklace" label="EC2" />
+        <JewelSlot progress={progress} range={[0.775, 0.8]} x={154} y={249} type="necklace" label="CÓMPUTO" />
         <JewelSlot progress={progress} range={[0.805, 0.83]} x={346} y={249} type="ring" label="RDS" />
-        <JewelSlot progress={progress} range={[0.835, 0.86]} x={154} y={359} type="bracelet" label="S3 + λ" />
-        <JewelSlot progress={progress} range={[0.865, 0.89]} x={346} y={359} type="glasses" label="BUDGET" />
+        <JewelSlot progress={progress} range={[0.835, 0.86]} x={154} y={359} type="bracelet" label="BEDROCK" />
+        <JewelSlot progress={progress} range={[0.865, 0.89]} x={346} y={359} type="glasses" label="TOTAL" />
       </g>
 
       <g fill="#f1e3c4" opacity="0.65">

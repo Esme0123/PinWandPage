@@ -1,10 +1,13 @@
+import { useEffect, useState } from 'react';
 import { motion, useTransform } from 'framer-motion';
-import { Database, Monitor, Server, Workflow, ArrowRight, Quote } from 'lucide-react';
+import { Database, Monitor, Server, Workflow, Quote, ZoomIn, ZoomOut } from 'lucide-react';
 import ScrollStage from '../ui/ScrollStage';
 import StageHeading from '../ui/StageHeading';
+import DetailModal from '../ui/DetailModal';
 import Mannequin from '../illustrations/Mannequin';
 import AvatarVideo from '../ui/AvatarVideo';
-import { ARCHITECTURE, S3_FOLDERS } from '../../data/content';
+import AwsArchitectureDiagram from '../diagrams/AwsArchitectureDiagram';
+import { ARCHITECTURE } from '../../data/content';
 
 const ICONS = {
   browser: Monitor,
@@ -62,25 +65,33 @@ function ArchitectureNode({ node, progress, range, index }) {
             <span className="shrink-0 font-mono text-[8px] text-cream/25">0{index + 1}</span>
           </div>
           <p className="mt-1 truncate text-[8.5px] font-semibold uppercase tracking-[0.11em] text-mint/75 sm:text-[9px]">{node.tech}</p>
-          <p className="mt-1 hidden text-[9.5px] leading-snug text-cream/45 md:block">{node.text}</p>
-          {index === 2 && (
-            <div className="mt-1 hidden flex-wrap gap-1 lg:flex">
-              {S3_FOLDERS.map((folder) => (
-                <span key={folder} className="rounded bg-plum-deep px-1.5 py-0.5 font-mono text-[7px] text-cream/40">
-                  {folder}
-                </span>
-              ))}
-            </div>
-          )}
+          <p className="mt-1 hidden text-[9px] leading-snug text-cream/45 sm:line-clamp-2 sm:block md:text-[9.5px]">{node.text}</p>
+          <div className="mt-1 hidden flex-wrap gap-1 lg:flex">
+            {node.tags.map((tag) => (
+              <span key={tag} className="rounded bg-plum-deep px-1.5 py-0.5 font-mono text-[7px] text-cream/55">
+                {tag}
+              </span>
+            ))}
+          </div>
         </div>
       </motion.div>
     </motion.div>
   );
 }
 
-export default function StageArchitecture({ progress }) {
+export default function StageArchitecture({ progress, active = false }) {
+  const [diagramOpen, setDiagramOpen] = useState(false);
+  const [zoom, setZoom] = useState(1);
+  const [photoReady, setPhotoReady] = useState(false);
+
+  useEffect(() => {
+    const image = new Image();
+    image.onload = () => setPhotoReady(true);
+    image.src = '/arquitectura-aws.png';
+  }, []);
   const lineScale = useTransform(progress, [0.565, 0.78], [0, 1]);
   const connectorPulse = useTransform(progress, [0.565, 0.78], [0.15, 1]);
+  const canClick = active ? 'pointer-events-auto' : 'pointer-events-none';
 
   return (
     <ScrollStage progress={progress} enter={[0.555, 0.577]} exit={[0.786, 0.812]}>
@@ -91,7 +102,7 @@ export default function StageArchitecture({ progress }) {
             eyebrow="Arquitectura de despliegue"
             title="La nube también"
             highlight="se viste por capas."
-            subtitle="Cada prenda colocada activa un nodo real del despliegue en AWS."
+            subtitle="Arquitectura real de producción en AWS us-east-1: del borde HTTPS hasta el correo de las 07:00."
           />
           <div className="hidden w-[220px] shrink-0 items-start gap-2.5 xl:flex">
             <AvatarVideo
@@ -104,7 +115,7 @@ export default function StageArchitecture({ progress }) {
                 <Quote className="h-2.5 w-2.5" />
                 <p className="text-[7px] font-bold uppercase tracking-[0.18em]">Mau · Infra</p>
               </div>
-              <p className="mt-1 text-[9px] italic leading-snug text-plum/60">“EC2, RDS e IAM: el guardarropa también necesita permisos.”</p>
+              <p className="mt-1 text-[9px] italic leading-snug text-plum/60">“Sin llaves estáticas: el rol pinwand-ec2-role viste a la instancia.”</p>
             </div>
           </div>
         </div>
@@ -139,12 +150,19 @@ export default function StageArchitecture({ progress }) {
               <div className="flex items-center justify-between px-2 pb-1.5 sm:pb-2">
                 <div className="flex items-center gap-2">
                   <span className="h-1.5 w-1.5 rounded-full bg-mint shadow-[0_0_12px_rgba(183,208,204,0.9)]" />
-                  <p className="text-[7px] font-bold uppercase tracking-[0.24em] text-cream/50 sm:text-[8px]">Deployment map · AWS</p>
+                  <p className="text-[7px] font-bold uppercase tracking-[0.24em] text-cream/50 sm:text-[8px]">Deployment map · us-east-1</p>
                 </div>
-                <div className="flex items-center gap-1 text-mint/70">
-                  <span className="text-[7px] font-bold uppercase tracking-[0.16em]">Live</span>
-                  <ArrowRight className="h-2.5 w-2.5" />
-                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setZoom(1);
+                    setDiagramOpen(true);
+                  }}
+                  className={`${canClick} inline-flex items-center gap-1.5 rounded-full border border-mint/30 bg-mint/10 px-2.5 py-1 text-[7px] font-bold uppercase tracking-[0.14em] text-mint transition-colors hover:bg-mint hover:text-plum sm:text-[8px]`}
+                >
+                  <ZoomIn className="h-3 w-3" />
+                  Ver diagrama completo de arquitectura AWS
+                </button>
               </div>
 
               <div className="relative grid min-h-0 flex-1 grid-rows-4">
@@ -165,6 +183,58 @@ export default function StageArchitecture({ progress }) {
           </div>
         </div>
       </div>
+
+      <DetailModal
+        open={diagramOpen}
+        eyebrow="04 · Arquitectura de despliegue"
+        title="Diagrama completo de arquitectura AWS"
+        onClose={() => setDiagramOpen(false)}
+      >
+        <div className="flex items-center justify-between gap-3 border-b border-plum/10 px-5 py-3 sm:px-6">
+          <p className="text-[10px] leading-relaxed text-plum/60">
+            Producción en us-east-1. Acerca el diagrama durante la exposición.
+          </p>
+          <div className="flex shrink-0 items-center gap-1">
+            <button
+              type="button"
+              onClick={() => setZoom((value) => Math.max(1, Number((value - 0.25).toFixed(2))))}
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-plum/15 text-plum hover:bg-cream-soft"
+              aria-label="Alejar"
+            >
+              <ZoomOut className="h-3.5 w-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setZoom(1)}
+              className="h-8 rounded-full border border-plum/15 px-2.5 text-[9px] font-bold uppercase tracking-[0.12em] text-plum hover:bg-cream-soft"
+            >
+              {Math.round(zoom * 100)}%
+            </button>
+            <button
+              type="button"
+              onClick={() => setZoom((value) => Math.min(2.5, Number((value + 0.25).toFixed(2))))}
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-plum/15 text-plum hover:bg-cream-soft"
+              aria-label="Acercar"
+            >
+              <ZoomIn className="h-3.5 w-3.5" />
+            </button>
+          </div>
+        </div>
+        <div className="overflow-auto bg-cream-soft p-4 sm:p-6">
+          <div style={{ width: `${zoom * 100}%` }}>
+            {photoReady ? (
+              <img
+                src="/arquitectura-aws.png"
+                alt="Diagrama oficial de despliegue de PinWand en AWS"
+                className="h-auto w-full rounded-2xl border border-plum/10 bg-cream"
+                onError={() => setPhotoReady(false)}
+              />
+            ) : (
+              <AwsArchitectureDiagram />
+            )}
+          </div>
+        </div>
+      </DetailModal>
     </ScrollStage>
   );
 }
