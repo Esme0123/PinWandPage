@@ -58,8 +58,8 @@ export default function App() {
 
         <StageProblem progress={progress} />
         <StageSolution progress={progress} />
-        <StageArchitecture progress={progress} />
-        <StageCosts progress={progress} />
+        <StageArchitecture progress={progress} active={activeSection === 3} />
+        <StageCosts progress={progress} active={activeSection === 4} />
         <StageDemo progress={progress} active={activeSection === 5} />
 
         <StageTitle progress={progress} />
