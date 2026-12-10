@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { motion, useTransform } from 'framer-motion';
 import { Database, Monitor, Server, Workflow, Quote, ZoomIn, ZoomOut } from 'lucide-react';
 import ScrollStage from '../ui/ScrollStage';
@@ -6,7 +6,6 @@ import StageHeading from '../ui/StageHeading';
 import DetailModal from '../ui/DetailModal';
 import Mannequin from '../illustrations/Mannequin';
 import AvatarVideo from '../ui/AvatarVideo';
-import AwsArchitectureDiagram from '../diagrams/AwsArchitectureDiagram';
 import { ARCHITECTURE } from '../../data/content';
 
 const ICONS = {
@@ -82,13 +81,8 @@ function ArchitectureNode({ node, progress, range, index }) {
 export default function StageArchitecture({ progress, active = false }) {
   const [diagramOpen, setDiagramOpen] = useState(false);
   const [zoom, setZoom] = useState(1);
-  const [photoReady, setPhotoReady] = useState(false);
 
-  useEffect(() => {
-    const image = new Image();
-    image.onload = () => setPhotoReady(true);
-    image.src = '/arquitectura-aws.png';
-  }, []);
+  const diagramSrc = `${import.meta.env.BASE_URL}arquitectura-aws.png`;
   const lineScale = useTransform(progress, [0.565, 0.78], [0, 1]);
   const connectorPulse = useTransform(progress, [0.565, 0.78], [0.15, 1]);
   const canClick = active ? 'pointer-events-auto' : 'pointer-events-none';
@@ -222,16 +216,11 @@ export default function StageArchitecture({ progress, active = false }) {
         </div>
         <div className="overflow-auto bg-cream-soft p-4 sm:p-6">
           <div style={{ width: `${zoom * 100}%` }}>
-            {photoReady ? (
-              <img
-                src="/arquitectura-aws.png"
-                alt="Diagrama oficial de despliegue de PinWand en AWS"
-                className="h-auto w-full rounded-2xl border border-plum/10 bg-cream"
-                onError={() => setPhotoReady(false)}
-              />
-            ) : (
-              <AwsArchitectureDiagram />
-            )}
+            <img
+              src={diagramSrc}
+              alt="Diagrama oficial de despliegue de PinWand en AWS"
+              className="h-auto w-full rounded-2xl border border-plum/10 bg-white"
+            />
           </div>
         </div>
       </DetailModal>
